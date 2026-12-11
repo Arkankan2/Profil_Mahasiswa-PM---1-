@@ -1,30 +1,68 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// ignore_for_file: depend_on_referenced_packages
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:profil_mahasiswa/models/draft.dart';
+import 'package:profil_mahasiswa/models/post.dart';
+import 'package:profil_mahasiswa/pages/welcome_page.dart';
+import 'package:profil_mahasiswa/state/theme_state.dart';
+import 'package:profil_mahasiswa/storage/database_helper.dart';
+import 'package:profil_mahasiswa/storage/settings_storage.dart';
 
-import 'package:profil_mahasiswa/main.dart';
+class FakeDatabaseHelper implements DatabaseHelper {
+  @override
+  Future<Database> get database => throw UnimplementedError();
+
+  @override
+  Future<void> replaceCachedPosts(List<Post> posts) async {}
+
+  @override
+  Future<List<Post>> getCachedPosts() async => [];
+
+  @override
+  Future<int> clearCachedPosts() async => 0;
+
+  @override
+  Future<int> countCachedPosts() async => 0;
+
+  @override
+  Future<int> insertDraft(Draft draft) async => 1;
+
+  @override
+  Future<List<Draft>> getPendingDrafts() async => [];
+
+  @override
+  Future<int> markDraftSynced(int id) async => 1;
+
+  @override
+  Future<int> countPendingDrafts() async => 0;
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('Aplikasi Profil Mahasiswa smoke test', (
+    WidgetTester tester,
+  ) async {
+    final theme = ThemeState(SettingsStorage());
+    await theme.load();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: theme,
+        child: const MaterialApp(home: WelcomePage()),
+      ),
+    );
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Aplikasi Profil Mahasiswa'), findsOneWidget);
+    expect(find.text('Masuk'), findsOneWidget);
+    expect(find.text('Daftar'), findsOneWidget);
   });
 }

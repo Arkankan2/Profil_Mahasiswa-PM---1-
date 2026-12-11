@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "590681322567",
+    "project_id": "pemprog-m",
+    "storage_bucket": "pemprog-m.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:590681322567:android:c2940089ce88149837ad62",
+        "android_client_info": {
+          "package_name": "com.example.profil_mahasiswa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwqIF02J-DWdiU3nosFYmvdeSYRvdDL14"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
